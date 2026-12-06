@@ -1,134 +1,48 @@
-# Bank Loan Analysis
+# Bank Loan Portfolio Analysis (Power BI)
 
-**Author:** Pooja Parab
+A two-page Power BI dashboard that analyses **38,576 loan applications** to assess the health of a lending portfolio.
 
-## 📌 Overview
+## Business questions
+- How much was funded and how much was received?
+- What share of loans are good vs bad?
+- How do interest rate and DTI (debt-to-income) ratio differ by loan status?
 
-The **Bank Loan Analysis** project focuses on analyzing bank loan data to understand loan applications, funded amounts, repayment performance, and customer borrowing patterns.
+## Key results
+| Metric | Value |
+|---|---|
+| Total loan applications | 38,576 |
+| Total funded amount | 435.8M |
+| Total amount received | 473.1M |
+| Average interest rate | 12.05% |
+| Average DTI ratio | 13.33% |
+| Good loans | 86.18% |
+| Bad loans | 13.82% |
 
-The project aims to transform loan-related data into meaningful insights that help understand lending performance, identify good and bad loans, and support data-driven financial decisions.
+## Insights
+- [Add 2-3 findings from your dashboard, e.g. which loan status has the highest average interest rate or DTI]
 
-An interactive Power BI dashboard is developed to visualize key financial metrics and explore loan performance across different categories.
+## Tools
+Power BI, Power Query, DAX
 
-## 📂 Dataset
+## Sample DAX measure
+```DAX
+Good Loan % =
+DIVIDE(
+    CALCULATE(COUNT(Loans[id]), Loans[loan_status] IN {"Fully Paid", "Current"}),
+    COUNT(Loans[id])
+)
+```
+Replace this with your actual measure and column names.
 
-The project uses a financial loan dataset containing information about loan applications, loan status, customer details, and loan-related financial metrics.
+## Data
+- Source: [where you got the dataset]
+- Size: 38,576 rows, [N] columns
+- Cleaning done in Power Query: [e.g. fixed data types, removed duplicates]
 
-The dataset supports analysis of:
-- Loan application trends.
-- Funded loan amounts and amounts received.
-- Good loan and bad loan performance.
-- Interest rates and Debt-to-Income (DTI) ratios.
-- Loan distribution across different purposes and customer categories.
+## How to open
+1. Download `Bank_loan_Dashboard.pbix`.
+2. Open it in Power BI Desktop.
+3. If asked, point the data source to `bank_loan_data.xlsx`.
 
-## 🛠️ Tools and Technologies
-
-- **Power BI:** Interactive dashboard development and data visualization.
-- **Power Query:** Data transformation and preparation.
-- **DAX:** Calculated measures and financial KPIs.
-- **Data Analysis:** Loan performance analysis and business insights.
-
-## 🔄 Project Steps
-
-### 1. Data Understanding
-- Explored the financial loan dataset.
-- Reviewed available columns and data types.
-- Identified important loan-related metrics.
-
-### 2. Data Cleaning and Preparation
-- Prepared the dataset for analysis.
-- Reviewed data quality and consistency.
-- Organized data for effective reporting and visualization.
-
-### 3. KPI Development
-Created key performance indicators to monitor loan performance:
-
-- Total Loan Applications
-- Total Funded Amount
-- Total Amount Received
-- Average Interest Rate
-- Average Debt-to-Income (DTI) Ratio
-- Good Loan Percentage
-- Bad Loan Percentage
-
-### 4. Dashboard Development
-- Developed interactive dashboards using Power BI.
-- Created visualizations to analyze loan performance.
-- Compared good loans and bad loans.
-- Analyzed loan applications across different categories.
-- Designed dashboard pages for financial reporting and insights.
-
-## 📊 Power BI Dashboard
-
-The dashboard contains two main sections:
-
-### 1. Summary Dashboard
-Provides an overview of loan performance through key financial KPIs and visualizations.
-
-Key analysis areas:
-- Good Loan vs. Bad Loan Analysis
-- Loan Status Distribution
-- Loan Applications by Purpose
-- Loan Grade Analysis
-- Average DTI Ratio
-- Average Interest Rate
-- Funded Amount and Amount Received
-
-### 2. Overview Dashboard
-Provides a more detailed analysis of loan applications across different dimensions.
-
-Key analysis areas:
-- Loan Applications by Month
-- Loan Applications by Loan Term
-- Loan Applications by Home Ownership
-- Loan Applications by Loan Purpose
-- Loan Applications by State
-- Loan Applications by Loan Grade
-
-## 📈 Results
-
-The dashboard provides an overview of lending activities and helps analyze:
-
-- Overall loan application performance.
-- Distribution of good loans and bad loans.
-- Total funded amount and amount received.
-- Loan trends across different time periods.
-- Loan distribution based on customer and loan characteristics.
-- Interest rate and DTI ratio patterns.
-
-## 💡 Business Recommendations
-
-Based on the analysis, financial institutions can consider the following strategies:
-
-- **Risk Assessment:** Monitor good and bad loan categories to better understand lending risks.
-- **Loan Performance:** Track funded amounts and amounts received to evaluate loan portfolio performance.
-- **Customer Segmentation:** Analyze loan purposes, grades, and home ownership to understand borrowing patterns.
-- **Interest Rate Monitoring:** Evaluate interest rate patterns across loan categories.
-- **Regional Analysis:** Identify geographical differences in loan applications.
-- **Data-Driven Decisions:** Use dashboard insights to support lending strategies and financial planning.
-
-## 🎯 Skills Demonstrated
-
-- Data Analysis
-- Power BI Dashboard Development
-- Data Visualization
-- Power Query
-- DAX Measures
-- KPI Development
-- Financial Data Analysis
-- Loan Performance Analysis
-- Business Intelligence
-- Analytical Thinking
-- Data Interpretation
-
-## 👩‍💻 Author
-
-**Pooja Parab**
-
-Aspiring Data Analyst | Python | SQL | Power BI
-
-- **GitHub:** [poojaparab210](https://github.com/poojaparab210)
-
----
-
-⭐ If you find this project useful, feel free to explore the repository!
+## Author
+Pooja Parab | [LinkedIn](https://www.linkedin.com/in/pooja-dataanalysis) | poojaparab4752@gmail.com
